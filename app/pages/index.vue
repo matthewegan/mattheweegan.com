@@ -36,22 +36,6 @@ useHead({
       <div class="cover-copy">
         <p class="byline">Senior software architect</p>
         <h1 id="intro">Matt Egan</h1>
-        <dl class="intro">
-          <dt>How it started</dt>
-          <dd>
-            The company that hired me as a field tech gave me my first developer
-            job. Back then, that meant writing reports and web tools for local
-            governments.
-          </dd>
-          <dt>How it’s going</dt>
-          <dd>
-            Working with AI leaves room to try a second idea while the first one
-            is still fresh. With both versions running, it’s easier to see which
-            one feels better to use and which one I’d want to maintain a year
-            from now.
-          </dd>
-        </dl>
-        <a class="button" href="#selected-work">See selected work</a>
       </div>
       <div class="cover-art">
         <img

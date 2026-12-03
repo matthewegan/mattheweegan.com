@@ -96,10 +96,10 @@ nav a:hover,
 }
 .cover {
   display: grid;
-  grid-template-columns: 1fr 1.04fr;
-  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) clamp(5rem, 21vw, 16rem);
+  gap: clamp(0.75rem, 3vw, 3rem);
   align-items: center;
-  padding: clamp(2.1rem, 4.4vw, 4.8rem) 0;
+  padding: clamp(1.4rem, 3vw, 2.75rem) 0;
 }
 .byline,
 .project-kind {
@@ -117,36 +117,10 @@ h4 {
   text-wrap: balance;
 }
 .cover h1 {
-  font-size: clamp(5rem, 9.7vw, 9.8rem);
+  font-size: clamp(3rem, 10vw, 9rem);
   letter-spacing: -0.035em;
   line-height: 0.99;
-  margin: 0.28rem 0 1.3rem;
-}
-.intro {
-  max-width: 35em;
-  font-size: clamp(1.08rem, 1.48vw, 1.36rem);
-  line-height: 1.52;
-}
-.intro dt {
-  font-weight: 700;
-}
-.intro dd + dt {
-  margin-top: 0.8em;
-}
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 46px;
-  margin-top: 1.65rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 0.16rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 650;
-}
-.button:hover {
-  background: var(--red);
-  color: white;
+  margin: 0.28rem 0 0;
 }
 .cover-art {
   background: #e9b94f;
@@ -341,19 +315,6 @@ footer h2 {
     gap: 0.8rem;
     font-size: 0.91rem;
   }
-  .cover {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding: 2.2rem 0 1.7rem;
-  }
-  .cover h1 {
-    margin-bottom: 0.75rem;
-  }
-  .cover-art img {
-    height: auto;
-    max-height: 20rem;
-    object-fit: contain;
-  }
   .project-list a {
     grid-template-columns: 1fr;
     gap: 0.4rem;
@@ -399,7 +360,6 @@ footer h2 {
   footer,
   .back,
   .contents,
-  .button,
   .read-link,
   .section-head a {
     display: none;
