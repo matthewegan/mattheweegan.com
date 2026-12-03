@@ -39,14 +39,16 @@ useHead({
         <dl class="intro">
           <dt>How it started</dt>
           <dd>
-            I started as a field tech. My first developer job was at the same
-            company, writing reports and web tools for local governments.
+            The company that hired me as a field tech gave me my first developer
+            job. Back then, that meant writing reports and web tools for local
+            governments.
           </dd>
           <dt>How it’s going</dt>
           <dd>
-            I still like saying “let me try that.” With AI I can get a couple of
-            versions running while the idea is fresh, read the code, and decide
-            which one I’d ship.
+            Working with AI leaves room to try a second idea while the first one
+            is still fresh. With both versions running, it’s easier to see which
+            one feels better to use and which one I’d want to maintain a year
+            from now.
           </dd>
         </dl>
         <a class="button" href="#selected-work">See selected work</a>
@@ -75,9 +77,8 @@ useHead({
     <section class="offclock">
       <h2>Outside work</h2>
       <p>
-        I spend a lot of my free time with my family. I like doing art with my
-        kid, watching sports, and working on whatever needs fixing around the
-        house. I tinker with AI at home, too.
+        A good weekend has some art time with my kid and a game to watch. Around
+        the house, I’m usually fixing something or tinkering with AI.
       </p>
     </section>
   </main>
