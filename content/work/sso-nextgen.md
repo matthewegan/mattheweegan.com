@@ -7,7 +7,9 @@ description: Single sign-on for The St. James apps, with email codes, account re
 
 # SSO Nextgen
 
-The St. James apps share a sign-in service built with Nuxt and OpenID Connect. The Nuxt version uses the same accounts as the previous NestJS service.
+I built SSO Nextgen for the apps at The St. James. It uses Nuxt and OpenID Connect and keeps the accounts from the previous NestJS service.
+
+The [MCP server](/work/mcp-gateway) uses the same sign-in. SSO passes along the staff member’s roles so the server can decide which tools their AI assistant can use.
 
 ## [Account access]{#what-has-to-survive-a-migration}
 
