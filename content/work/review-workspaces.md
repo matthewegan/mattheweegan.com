@@ -2,12 +2,12 @@
 title: Review workspaces
 category: Developer tools
 position: 2
-description: Reviewers can try a change from Bitbucket in a running app with its own test accounts and email inbox.
+description: Reviewers can try a pull request in a running app with its own test accounts and email inbox.
 ---
 
 # Review workspaces
 
-A review workspace runs a specific commit from a Bitbucket pull request. The app, database and test inbox run separately from the developer’s usual setup.
+A review workspace runs a specific commit from a pull request. The app, database and test inbox run separately from the developer’s usual setup.
 
 - Reviewers can sign in with a test account and open the website or admin app.
 - Emails from the app go to the workspace inbox, including password reset links.
