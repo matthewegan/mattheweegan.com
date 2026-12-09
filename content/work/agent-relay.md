@@ -2,15 +2,17 @@
 title: Agent Relay
 category: Personal software
 position: 4
-description: A Raycast tool I use to pick up unfinished work across coding sessions.
+description: A Raycast extension for reopening Codex sessions by project and saving the next prompt.
 ---
 
 # Agent Relay
 
-I was spending a fair amount of time looking through old coding sessions to remember where I’d left something. I wrote Agent Relay for Raycast, the launcher I use on my Mac.
+Agent Relay groups Codex sessions by project, including branches checked out in separate Git worktrees. Each session links back to the original conversation.
 
-I can pull up a project, see what’s waiting on me and jump back to the conversation with the next prompt already saved. If I’ve used several Git worktrees for the same project, they show up together.
+- Save selected text as the next prompt or attach a file from Finder.
+- See which tasks are waiting for a decision and who owns the next step.
+- Reopen a conversation from Raycast with the saved prompt handy.
 
-## [Checking a branch]{#a-second-look}
+## [Branch review]{#a-second-look}
 
-I also use it for review. Relay can open a fresh, read-only session on the branch I want checked. The result stays with the work item for when I get back to it.
+[A branch review]{#checking-a-branch} opens a separate, read-only Codex session. Relay keeps the review with the original task.

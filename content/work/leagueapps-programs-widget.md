@@ -2,20 +2,7 @@
 title: LeagueApps Programs Widget
 category: Web components
 position: 6
-description: A sports program listing the marketing team can configure in the CMS.
-sections:
-  - id: the-problem
-    label: Problem
-  - id: the-solution
-    label: Solution
-  - id: architecture
-    label: Architecture
-  - id: design-decisions
-    label: Decisions
-  - id: key-features
-    label: Features
-  - id: tech-stack
-    label: Stack
+description: A searchable schedule of sports programs with age and day filters and direct links to registration.
 ---
 
 # LeagueApps Programs Widget
@@ -26,91 +13,46 @@ Built for The St. James
 #timeline
 September – December 2025
 #stack
-Vue 3, TypeScript, Web Components, Shadow DOM, Cloudflare Workers
+[Vue 3, TypeScript, Web Components, Shadow DOM, Cloudflare Workers]{#tech-stack}
 ::
 
-## The problem
+[The widget]{#the-problem} lists sports programs from LeagueApps on The St. James website. [Editors choose]{#marketing-bottleneck} the sports, columns and filters for each page.
 
-The marketing team used a vendor widget to list youth sports programs. Three things kept coming up.
+## [Program search]{#key-features}
 
-- [Changing a listing]{#marketing-bottleneck} meant asking the vendor for a new configuration, even to show a different sport.
-- [Tracking]{#privacy-violation} started before a visitor had opted in. The widget loaded its own analytics script.
-- [The Back button]{#history-corruption} sometimes took visitors to the wrong page after they’d used the widget.
+- [Filter by age or day of the week.]{#the-solution} Selecting Monday and Wednesday can show programs that meet on either day or only those that meet on both.
+- [Search highlights matching text]{#css-custom-highlight-api-for-search} as you type. [The table updates]{#updating-the-table} while [the cursor stays in the search box.]{#partial-re-renders}
+- [Reset]{#filter-state-separation} clears your filters and keeps the sport the editor chose for the page.
+- [Registration links]{#history-corruption} open the program in LeagueApps. [Analytics]{#privacy-violation} require opt-in.
 
-## The solution
+## [Page setup]{#design-decisions}
 
-I wrote a replacement that reads program listings from LeagueApps. Marketing can pick the sports, filters and columns in the CMS. A family visiting the page can narrow the list by age, location or day of the week and go straight to registration.
+[One web component]{#why-web-components} works in Nuxt, WordPress and static HTML. [The layout]{#facade-pattern-for-complexity-management} switches from a table to cards when space is tight. [Shadow DOM]{#shadow-dom-for-real-isolation} keeps [the widget’s styles]{#site-styles} separate from the page. [Multiple widgets can share a stylesheet.]{#constructable-stylesheets}
+
+[The Vue configurator]{#dual-build-configuration} previews the settings for each page.
 
 ## Architecture
 
 ### Component architecture
 
-The host page loads one script and adds a `<programs-widget>` element. The element reads the settings from its HTML attributes. Separate modules handle fetching, searching and displaying programs.
-
-![How the widget connects its data, filters and table](/images/work/component-architecture.svg)
+![Program data, filters and table rendering](/images/work/component-architecture.svg)
 
 ### Data pipeline
 
-The widget fetches the listings for each site, drops duplicate program IDs and groups sessions under their parent program before building the table.
+The widget removes duplicate programs, hides programs that have ended and groups sessions under each program.
 
-![How LeagueApps programs become rows in the table](/images/work/data-pipeline.svg)
+![How LeagueApps programs become table rows](/images/work/data-pipeline.svg)
 
 ### Filter architecture
 
-Marketing sets the starting list for each page. Visitors can narrow that list further. On a page set up for one sport, clearing the filters brings back the programs for that sport.
-
-![How page settings and visitor filters work together](/images/work/filter-architecture.svg)
-
-## Design decisions
-
-### Why Web Components
-
-The first site ran Nuxt 2. The same listing also needed to work in WordPress and on static pages. A custom HTML element meant each site could use the same script.
-
-### [Site styles]{#shadow-dom-for-real-isolation}
-
-The old widget picked up styles from the page around it. Shadow DOM keeps the table and filter styles local to the widget.
-
-### [Updating the table]{#facade-pattern-for-complexity-management}
-
-The element passes changes to one controller. For example, selecting a filter updates the matching programs and the table through one call.
-
-### Constructable stylesheets
-
-Two widgets on the same page can share one parsed stylesheet. Older browsers get a style element inside each widget.
-
-### Dual build configuration
-
-I use a Vue app to try different CMS settings during development. The file that ships to the sites is a separate JavaScript bundle hosted on Cloudflare Workers.
-
-### CSS Custom Highlight API for search
-
-The browser can highlight matching text without adding markup to every table cell. The widget finds the matching ranges and passes them to the CSS Custom Highlight API.
-
-### Filter state separation
-
-The widget stores the page’s settings separately from the visitor’s choices. That gives the Reset button a known starting point.
-
-### Partial re-renders
-
-Typing a search updates the rows and pagination. The search field stays in place so the visitor can keep typing.
-
-## Key features
-
-- Families can look for programs on any of their available days, or only programs that meet on all the days they select.
-- The layout switches from a table to cards when the widget has less room.
-- Tracking requires an explicit opt-in.
-
-## Tech stack
-
-TypeScript, Web Components, Vite and Cloudflare Workers. The development app uses Vue 3.
+![Page settings and visitor filters](/images/work/filter-architecture.svg)
 
 ## Screenshots
 
-![Development sandbox configurator — declarative attribute controls for site keys, columns, filters, and prefilter values](/images/work/configurator.webp)
+![Development sandbox configurator, declarative attribute controls for site keys, columns, filters, and prefilter values](/images/work/configurator.webp)
 
-![Desktop table view — faceted filter dropdowns with sortable data table and registration links](/images/work/widget-table.webp)
+![Desktop table view, faceted filter dropdowns with sortable data table and registration links](/images/work/widget-table.webp)
 
-![Mobile responsive view — stacked card layout with collapsible filters and search](/images/work/widget-mobile.webp)
+![Mobile responsive view, stacked card layout with collapsible filters and search](/images/work/widget-mobile.webp)
 
-![Real-time search with CSS Custom Highlight API — matching text highlighted without DOM modification](/images/work/search-highlight.webp)
+![Real-time search with CSS Custom Highlight API, matching text highlighted without DOM modification](/images/work/search-highlight.webp)

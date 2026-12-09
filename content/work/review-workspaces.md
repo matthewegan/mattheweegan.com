@@ -2,15 +2,17 @@
 title: Review workspaces
 category: Developer tools
 position: 2
-description: A way to open a pull request in a browser and try the change without switching my local checkout.
+description: Reviewers can try a change from Bitbucket in a running app with its own test accounts and email inbox.
 ---
 
 # Review workspaces
 
-I often want to try a fix while I have other work open. Checking out the branch, getting the right test data and starting the app can take longer than the review itself.
+A review workspace runs a specific commit from a Bitbucket pull request. The app, database and test inbox run separately from the developer’s usual setup.
 
-I worked on a setup at The St. James that runs the app for a pull request with its own test data. I can open it in a browser and leave a finding against the exact revision I tried. That’s particularly handy when a coding agent pushes another revision during review.
+- Reviewers can sign in with a test account and open the website or admin app.
+- Emails from the app go to the workspace inbox, including password reset links.
+- Codex and Claude can review the same checkout. Review comments link back to the commit they checked.
 
-## [Skipped checks]{#when-a-check-didnt-run}
+## [Review report]{#when-a-check-didnt-run}
 
-One change I made was to the report. Some checks need a current copy of the test database. When the data is out of date, the report lists the checks that didn’t run so the next reviewer knows what’s left.
+[Skipped checks]{#skipped-checks} appear in the report with the reason each one didn’t run, such as an out-of-date test database.

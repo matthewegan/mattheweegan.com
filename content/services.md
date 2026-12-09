@@ -1,12 +1,12 @@
 ---
 title: Approach
-description: A few examples of how I work with analysts, use coding agents and review changes.
+description: How coding agents, reporting guides and browser tests fit into a change.
 ---
 
 # How I work
 
-[I like having a specific problem to work on.]{#start-with-a-real-question} On the [MCP project](/work/mcp-gateway), a lot of my time went into talking through reports with people who know the data. I wanted to know which table they’d open first and what they’d double-check before sending someone a number. That became part of the data dictionary the assistant uses.
+[Before writing a query,]{#start-with-a-real-question} I ask whoever runs the report which records count. For [The St. James MCP](/work/mcp-gateway), those answers go into the reporting guides the assistant can read.
 
-[On the sign-in project,]{#find-out-what-has-to-keep-working} I started by going through the ways people used their accounts. Password recovery and guest Wi-Fi both went on the [list of things to check](/work/sso-nextgen).
+[For migrations,]{#find-out-what-has-to-keep-working} I check which apps depend on the service and where to test them. The [sign-in service](/work/sso-nextgen) also handles Wi-Fi access, so the test plan includes signing in on the guest network.
 
-[I use coding agents]{#review-the-change-where-it-runs} to try out an idea or get a first pass running. When I review the change, I like to open the app and try it myself. The [review workspaces](/work/review-workspaces) grew out of wanting to do that without putting my own work away.
+[During review,]{#review-the-change-where-it-runs} a coding agent can check the diff while I try the same commit in [a running copy of the app](/work/review-workspaces).
