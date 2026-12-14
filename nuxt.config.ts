@@ -17,9 +17,6 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: "2025-07-15",
-  nitro: {
-    prerender: { routes: ["/"], crawlLinks: true },
-  },
   experimental: {
     defaults: {
       nuxtLink: { prefetchOn: { interaction: true, visibility: false } },

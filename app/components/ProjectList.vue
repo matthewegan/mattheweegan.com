@@ -1,12 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{ featured?: boolean }>();
-const { data: projects } = await useAsyncData("portfolio-projects", () =>
-  queryCollection("content")
-    .where("path", "LIKE", "/work/%")
-    .order("position", "ASC")
-    .select("path", "title", "category", "description")
-    .all(),
-);
+const { data: projects, error } = await useFetch("/api/projects");
+if (error.value) throw error.value;
 const visible = computed(() =>
   props.featured ? projects.value?.slice(0, 3) : projects.value,
 );
