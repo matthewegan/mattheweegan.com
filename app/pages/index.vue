@@ -33,6 +33,7 @@ useHead({
 <template>
   <main id="main-content">
     <section class="cover" aria-labelledby="intro">
+      <ChristmasLights />
       <div class="cover-copy">
         <p class="byline">Senior software architect</p>
         <h1 id="intro">Matt Egan</h1>
