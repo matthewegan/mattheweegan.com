@@ -206,6 +206,17 @@ input {
   width: 100%;
   min-width: 0;
 }
+@media (forced-colors: none) {
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23173c45' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 0.75rem 0.5rem;
+    padding-right: 2.125rem;
+    cursor: pointer;
+  }
+}
 .search label:first-child {
   flex: 1;
   min-width: 9rem;
@@ -293,8 +304,11 @@ button[aria-pressed="true"] {
     padding: 0.65rem;
     font-size: 0.88rem;
   }
+}
+@media (max-width: 360px) and (forced-colors: none) {
   select {
-    padding: 0.25rem;
+    background-position: right 0.5rem center;
+    padding-inline: 0.375rem 1.625rem;
   }
 }
 </style>
