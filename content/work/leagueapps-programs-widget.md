@@ -9,7 +9,23 @@ description: A searchable schedule of sports programs with age and day filters a
 
 Families can search [The St. James sports schedule]{#the-problem} by age, location and day of the week. Each session links straight to [registration in LeagueApps]{#history-corruption}.
 
-::widget-screenshots
+::project-screenshots
+---
+mobileDefault: Mobile
+views:
+  - label: Table
+    file: widget-table.webp
+    alt: A schedule with filters above the table and a registration link for each session.
+  - label: Mobile
+    file: widget-mobile.webp
+    alt: Hockey sessions on a phone, each with its own schedule and Register button.
+  - label: Search
+    file: search-highlight.webp
+    alt: Search results with the word hockey highlighted in each matching row.
+  - label: Setup
+    file: configurator.webp
+    alt: Editor controls for choosing columns, filters and the sports a page lists.
+---
 ::
 
 ## [Program search]{#key-features}

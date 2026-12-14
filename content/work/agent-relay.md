@@ -7,7 +7,10 @@ description: A Raycast extension for reopening Codex sessions by project and sav
 
 # Agent Relay
 
-Agent Relay groups Codex sessions by project, including branches checked out in separate Git worktrees. Each session links back to the original conversation.
+Agent Relay groups Codex sessions by project in Raycast, even when the branches are checked out in separate Git worktrees.
+
+::project-diagram{name="relay-sessions" alt="Codex sessions on different branches appear under the same project in Raycast. From there, resume a conversation with a saved prompt or start a separate read-only review."}
+::
 
 - Save selected text as the next prompt or attach a file from Finder.
 - See which tasks are waiting for a decision and who owns the next step.

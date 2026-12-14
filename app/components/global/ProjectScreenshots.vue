@@ -1,44 +1,32 @@
 <script setup lang="ts">
-const views = [
-  {
-    label: "Table",
-    file: "widget-table",
-    alt: "A schedule with filters above the table and a registration link for each session.",
-  },
-  {
-    label: "Mobile",
-    file: "widget-mobile",
-    alt: "Hockey sessions on a phone, each with its own schedule and Register button.",
-  },
-  {
-    label: "Search",
-    file: "search-highlight",
-    alt: "Search results with the word hockey highlighted in each matching row.",
-  },
-  {
-    label: "Setup",
-    file: "configurator",
-    alt: "Editor controls for choosing columns, filters and the sports a page lists.",
-  },
-];
-const selected = ref(views[0]);
+const props = defineProps<{
+  views: { label: string; file: string; alt: string }[];
+  mobileDefault?: string;
+}>();
+
+const choice = ref<string>();
+const selected = computed(
+  () =>
+    props.views.find((view) => view.label === choice.value) ?? props.views[0],
+);
+const image = computed(() => `/images/work/${selected.value.file}`);
+
 onMounted(() => {
   if (window.matchMedia("screen and (max-width: 600px)").matches) {
-    selected.value = views[1];
+    choice.value = props.mobileDefault;
   }
 });
-const image = computed(() => `/images/work/${selected.value.file}.webp`);
 </script>
 
 <template>
   <figure id="screenshots">
-    <div class="views" role="group" aria-label="Widget screenshots">
+    <div class="views" role="group" aria-label="Project screenshots">
       <button
         v-for="view in views"
         :key="view.file"
         type="button"
         :aria-pressed="selected.file === view.file"
-        @click="selected = view"
+        @click="choice = view.label"
       >
         {{ view.label }}
       </button>

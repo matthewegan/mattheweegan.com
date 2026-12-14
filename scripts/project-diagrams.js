@@ -2,6 +2,27 @@ import { writeFile } from "node:fs/promises";
 import { render } from "pele";
 
 const diagrams = {
+  "sso-mcp": `
+    connect["AI assistant"] --> sso["SSO Nextgen<br/>sign-in"]
+    sso -->|Staff roles| mcp["MCP checks<br/>tool access"]
+    mcp -->|All staff| guides["Reporting<br/>guides"]
+    mcp -->|Live access| tools["Redshift and<br/>HubSpot tools"]
+    class mcp focus`,
+  "review-workspace": `
+    commit["Pull request<br/>commit"] --> workspace["Review<br/>workspace"]
+    workspace --> app["Running app"] --> inbox["Test inbox"]
+    workspace --> review["Code review"] --> report["Findings for<br/>this commit"]
+    class workspace focus`,
+  "relay-sessions": `
+    main["Session on<br/>main"] --> project["Project in<br/>Raycast"]
+    feature["Session on a<br/>feature branch"] --> project
+    project --> resume["Resume<br/>session"]
+    project --> review["Review<br/>branch"]
+    class project focus`,
+  "block-search": `
+    block["Select a block"] --> schema["Management<br/>SDK"] --> types["Allowed<br/>page types"]
+    block --> entries["Delivery<br/>SDK"] --> pages["Published<br/>matches"]
+    class block focus`,
   "component-architecture": `
     page["Page<br/>settings"] --> core["WidgetCore"]
     data["LeagueApps<br/>programs"] --> core

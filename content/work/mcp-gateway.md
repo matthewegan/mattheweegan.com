@@ -7,7 +7,14 @@ description: Staff sign in with their St. James account. Their role determines w
 
 # The St. James MCP
 
-Staff connect an AI assistant to the Model Context Protocol (MCP) server through [SSO Nextgen](/work/sso-nextgen). The server checks the roles on the account. Staff can read the reporting guides even when their role has no access to live records.
+Staff at The St. James sign in through [SSO Nextgen](/work/sso-nextgen) to connect an AI assistant to the Model Context Protocol (MCP) server.
+
+## Tool access
+
+Any staff member can ask which tables track sports registrations. To count this week’s registrations, the assistant also needs permission to query Redshift.
+
+::project-diagram{name="sso-mcp" alt="SSO Nextgen passes the staff member’s roles to MCP. Everyone on staff can read reporting guides. Only staff with permission can use the Redshift and HubSpot tools."}
+::
 
 Staff with access to live data can use two sets of tools.
 

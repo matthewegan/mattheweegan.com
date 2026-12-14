@@ -7,12 +7,13 @@ description: Reviewers can try a pull request in a running app with its own test
 
 # Review workspaces
 
-A review workspace runs a specific commit from a pull request. The app, database and test inbox run separately from the developer’s usual setup.
+A review workspace runs a specific commit from a pull request. It has its own copy of the app, a test database and an inbox.
 
-- Reviewers can sign in with a test account and open the website or admin app.
-- Emails from the app go to the workspace inbox, including password reset links.
-- Codex and Claude can review the same checkout. Review comments link back to the commit they checked.
+::project-diagram{name="review-workspace" alt="A pull request commit opens in its own workspace. Reviewers can run the app and check its email. Code review findings link back to the same commit."}
+::
+
+Reviewers can sign in to the website or admin app with a test account. To try a password reset, they can request a link, open the email in the workspace inbox and sign in with the new password.
 
 ## [Review report]{#when-a-check-didnt-run}
 
-[Skipped checks]{#skipped-checks} appear in the report with the reason each one didn’t run, such as an out-of-date test database.
+Codex and Claude can review the same checkout. Review comments link back to the commit they checked. The report lists [skipped checks]{#skipped-checks} and why they didn’t run, such as an out-of-date test database.
