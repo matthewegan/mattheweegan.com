@@ -22,19 +22,102 @@ const stages: Record<string, string[][]> = {
     ["options"],
     ["selection"],
     ["results"],
-    ["page"],
   ],
 };
 
-export function animateFlow(svg: SVGSVGElement, name: string, live: boolean) {
-  const steps = stages[name];
+type Choice = { label: string; inactive: string[]; result?: string };
+
+export const flowChoices: Record<string, Choice[]> = {
+  "sso-mcp": [
+    { label: "Guides only", inactive: ["tools"] },
+    { label: "Guides + live data", inactive: [] },
+  ],
+  "review-workspace": [
+    {
+      label: "Test the app",
+      inactive: ["review", "report"],
+      result:
+        "Request a password reset and open the link in the workspace inbox.",
+    },
+    {
+      label: "Review code",
+      inactive: ["app", "inbox"],
+      result:
+        "Open the review report to see findings and skipped checks for this commit.",
+    },
+  ],
+  "relay-sessions": [
+    {
+      label: "Resume",
+      inactive: ["review"],
+      result:
+        "Raycast opens the original Codex conversation with the next prompt ready.",
+    },
+    {
+      label: "Review branch",
+      inactive: ["resume"],
+      result:
+        "A separate read-only session reviews the branch and stays linked to the task.",
+    },
+  ],
+  "block-search": [
+    {
+      label: "Page types",
+      inactive: ["entries", "pages"],
+      result:
+        "The Management SDK lists every page type where an editor can add the block.",
+    },
+    {
+      label: "Published pages",
+      inactive: ["schema", "types"],
+      result:
+        "The Delivery SDK finds each published use of the block, including its language and field path.",
+    },
+  ],
+};
+
+export function updateChart(
+  root: HTMLElement,
+  inactive: string[],
+  labels: Record<string, string[]>,
+) {
+  for (const group of root.querySelectorAll<SVGGElement>("g[data-id]")) {
+    const id = group.dataset.id!;
+    const tokens = id.split("_");
+    const endpoints = tokens[0] === "L" ? tokens.slice(1, 3) : [id];
+    group.classList.toggle(
+      "inactive",
+      endpoints.some((node) => inactive.includes(node)),
+    );
+    const label = labels[id];
+    if (!label) continue;
+    const lines = group.querySelectorAll("tspan");
+    const targets = lines.length ? lines : group.querySelectorAll("text");
+    targets.forEach((el, i) => {
+      el.textContent = label[i] ?? "";
+    });
+  }
+}
+
+export function animateFlow(
+  svg: SVGSVGElement,
+  name: string,
+  action: "full" | "reset" | "change",
+) {
+  let steps = stages[name] ?? [];
+  if (action === "reset") steps = [["results"], ...steps.slice(1)];
+  else if (
+    action === "change" &&
+    (name === "filter-architecture" || name === "data-pipeline")
+  )
+    steps = steps.slice(-2);
   const interval = 680;
   steps.forEach((nodes, index) => {
     for (const id of nodes) {
-      if (id === "tools" && !live) continue;
+      const box = svg.querySelector(`[data-id="${id}"]:not(.inactive) rect`);
+      if (!box) continue;
       const delay = 180 + index * interval + (id === "tools" ? 500 : 0);
-      const box = svg.querySelector(`[data-id="${id}"] rect`);
-      box?.animate(
+      box.animate(
         [
           {},
           {
@@ -50,7 +133,7 @@ export function animateFlow(svg: SVGSVGElement, name: string, live: boolean) {
 
       // A reset returns to the page node via a different incoming edge.
       for (const from of steps[index - 1] ?? []) {
-        const edge = `[data-id="L_${from}_${id}_0"]`;
+        const edge = `[data-id="L_${from}_${id}_0"]:not(.inactive)`;
         const path = svg.querySelector<SVGPathElement>(
           `${edge} path:first-child`,
         );

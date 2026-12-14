@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import { animateFlow } from "../../utils/diagramFlow";
+import { animateFlow, flowChoices, updateChart } from "../../utils/diagramFlow";
 
-const props = defineProps<{ name: string; alt: string }>();
+const props = defineProps<{
+  name: string;
+  alt: string;
+  labels?: Record<string, string[]>;
+  inactive?: string[];
+  resetting?: boolean;
+}>();
 const diagrams = import.meta.glob<string>("../../../public/images/work/*.svg", {
   eager: true,
   query: "?raw",
@@ -10,15 +16,32 @@ const diagrams = import.meta.glob<string>("../../../public/images/work/*.svg", {
 
 const diagram = ref<HTMLElement>();
 const ready = ref(false);
-const live = ref(true);
-const isAccess = computed(() => props.name === "sso-mcp");
+const choices = computed(() => flowChoices[props.name]);
+const selected = ref(props.name === "sso-mcp" ? 1 : 0);
+const choice = computed(() => choices.value?.[selected.value]);
+const inactive = computed(() => choice.value?.inactive ?? props.inactive ?? []);
 const description = computed(() =>
-  isAccess.value && !live.value
+  props.name === "sso-mcp" && selected.value === 0
     ? "After sign-in, MCP allows reporting guides only. Redshift and HubSpot tools are unavailable."
     : props.alt,
 );
 
-function play() {
+function sync() {
+  if (diagram.value)
+    updateChart(diagram.value, inactive.value, props.labels ?? {});
+}
+
+watch(
+  [choice, () => props.labels, () => props.inactive],
+  ([, labels], [, previous]) => {
+    sync();
+    if (labels?.page?.[0] !== previous?.page?.[0]) play();
+    else play(props.resetting ? "reset" : "change");
+  },
+  { flush: "post" },
+);
+
+function play(action: "full" | "reset" | "change" = "full") {
   const root = diagram.value;
   if (!root?.getAnimations) return;
   root
@@ -28,7 +51,11 @@ function play() {
   const chart = Array.from(root.querySelectorAll("svg")).find(
     (svg) => svg.clientWidth > 0,
   );
-  if (chart) animateFlow(chart, props.name, live.value);
+  if (chart) animateFlow(chart, props.name, action);
+}
+
+function replay() {
+  play();
 }
 
 let observer: IntersectionObserver;
@@ -37,11 +64,12 @@ onMounted(() => {
   motion = window.matchMedia(
     "screen and (prefers-reduced-motion: no-preference)",
   );
-  motion.addEventListener("change", play);
+  motion.addEventListener("change", replay);
+  sync();
   ready.value = true;
   observer = new IntersectionObserver(
     ([entry]) => {
-      if (entry.intersectionRatio >= 0.55) {
+      if (entry && entry.intersectionRatio >= 0.55) {
         observer.disconnect();
         play();
       }
@@ -52,12 +80,12 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   observer.disconnect();
-  motion.removeEventListener("change", play);
+  motion.removeEventListener("change", replay);
 });
 </script>
 
 <template>
-  <figure class="flow" :class="{ restricted: isAccess && !live }">
+  <figure class="flow">
     <div ref="diagram" class="diagram" role="img" :aria-label="description">
       <div
         v-for="suffix in ['', '-mobile']"
@@ -67,18 +95,22 @@ onBeforeUnmount(() => {
       />
     </div>
     <div class="controls" :class="{ ready }">
-      <div v-if="isAccess" role="group" aria-label="Example staff access">
+      <slot name="controls" />
+      <div
+        v-if="choices"
+        role="group"
+        :aria-label="
+          name === 'sso-mcp' ? 'Example staff access' : 'Choose a path'
+        "
+      >
         <button
-          v-for="access in [false, true]"
-          :key="String(access)"
+          v-for="(option, index) in choices"
+          :key="option.label"
           type="button"
-          :aria-pressed="live === access"
-          @click="
-            live = access;
-            play();
-          "
+          :aria-pressed="selected === index"
+          @click="selected = index"
         >
-          {{ access ? "Guides + live data" : "Guides only" }}
+          {{ option.label }}
         </button>
       </div>
       <button
@@ -86,7 +118,7 @@ onBeforeUnmount(() => {
         type="button"
         aria-label="Replay flow"
         title="Replay flow"
-        @click="play"
+        @click="replay"
       >
         <svg
           width="19"
@@ -102,6 +134,10 @@ onBeforeUnmount(() => {
         <span>Replay</span>
       </button>
     </div>
+    <figcaption v-if="choice?.result" aria-live="polite">
+      {{ choice.result }}
+    </figcaption>
+    <slot />
   </figure>
 </template>
 
@@ -129,10 +165,16 @@ button {
   align-items: center;
 }
 .controls {
+  position: relative;
+  flex-wrap: wrap;
   visibility: hidden;
   justify-content: space-between;
   padding: 0.25rem 0.6rem;
   border-top: 1px solid var(--rule);
+}
+figcaption {
+  padding: 0.6rem 1.25rem 1rem;
+  font-size: 1rem;
 }
 .ready {
   visibility: visible;
@@ -158,14 +200,16 @@ button[aria-pressed="true"] {
   min-width: 44px;
 }
 @media screen {
-  .restricted :deep([data-id="L_mcp_tools_0"] path) {
+  .diagram :deep([data-id="selection"] text) {
+    font-size: 16px;
+  }
+  .diagram :deep(.inactive path) {
     opacity: 0.4;
   }
-  .restricted :deep([data-id="tools"] text),
-  .restricted :deep([data-id="L_mcp_tools_0"] text) {
+  .diagram :deep(.inactive text) {
     fill: var(--muted);
   }
-  .restricted :deep([data-id="tools"] rect) {
+  .diagram :deep(.pele-node.inactive rect) {
     fill: none;
     stroke: var(--muted);
     stroke-dasharray: 4 3;
@@ -177,6 +221,19 @@ button[aria-pressed="true"] {
   }
   .narrow {
     display: block;
+  }
+}
+@media (max-width: 620px) {
+  .controls:has(.filters) .replay {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.5rem;
+  }
+  .controls:has(.search) {
+    align-items: end;
+  }
+  .controls:has(.search) .replay {
+    margin-bottom: 0.25rem;
   }
 }
 @media (max-width: 480px) {
@@ -192,8 +249,7 @@ button[aria-pressed="true"] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .replay,
-  .controls:not(:has([role="group"])) {
+  .replay {
     display: none;
   }
 }
