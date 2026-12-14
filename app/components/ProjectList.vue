@@ -16,14 +16,25 @@ const visible = computed(() =>
   <ul class="project-list">
     <li v-for="project in visible" :key="project.path">
       <NuxtLink :to="project.path">
-        <div class="project-kind">{{ project.category }}</div>
-        <div>
-          <component :is="featured ? 'h3' : 'h2'" class="project-title">{{
-            project.title
-          }}</component>
-          <p>{{ project.description }}</p>
-        </div>
-        <span class="read-link" aria-hidden="true">Read project</span>
+        <span class="project-kind">{{ project.category }}</span>
+        <component :is="featured ? 'h3' : 'h2'" class="project-title">{{
+          project.title
+        }}</component>
+        <p>{{ project.description }}</p>
+        <svg
+          class="read-link"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 12h19m-8-8 8 8-8 8"
+            stroke="currentColor"
+            stroke-width="2.25"
+            fill="none"
+          />
+        </svg>
       </NuxtLink>
     </li>
   </ul>
