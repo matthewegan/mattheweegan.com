@@ -4,9 +4,6 @@ import { animateFlow, flowChoices, updateChart } from "../../utils/diagramFlow";
 const props = defineProps<{
   name: string;
   alt: string;
-  labels?: Record<string, string[]>;
-  inactive?: string[];
-  resetting?: boolean;
 }>();
 const diagrams = import.meta.glob<string>("../../../public/images/work/*.svg", {
   eager: true,
@@ -19,7 +16,6 @@ const ready = ref(false);
 const choices = computed(() => flowChoices[props.name]);
 const selected = ref(props.name === "sso-mcp" ? 1 : 0);
 const choice = computed(() => choices.value?.[selected.value]);
-const inactive = computed(() => choice.value?.inactive ?? props.inactive ?? []);
 const description = computed(() =>
   props.name === "sso-mcp" && selected.value === 0
     ? "After sign-in, MCP allows reporting guides only. Redshift and HubSpot tools are unavailable."
@@ -27,21 +23,20 @@ const description = computed(() =>
 );
 
 function sync() {
-  if (diagram.value)
-    updateChart(diagram.value, inactive.value, props.labels ?? {});
+  if (diagram.value && choice.value)
+    updateChart(diagram.value, choice.value.inactive);
 }
 
 watch(
-  [choice, () => props.labels, () => props.inactive],
-  ([, labels], [, previous]) => {
+  choice,
+  () => {
     sync();
-    if (labels?.page?.[0] !== previous?.page?.[0]) play();
-    else play(props.resetting ? "reset" : "change");
+    replay();
   },
   { flush: "post" },
 );
 
-function play(action: "full" | "reset" | "change" = "full") {
+function replay() {
   const root = diagram.value;
   if (!root?.getAnimations) return;
   root
@@ -51,11 +46,7 @@ function play(action: "full" | "reset" | "change" = "full") {
   const chart = Array.from(root.querySelectorAll("svg")).find(
     (svg) => svg.clientWidth > 0,
   );
-  if (chart) animateFlow(chart, props.name, action);
-}
-
-function replay() {
-  play();
+  if (chart) animateFlow(chart, props.name);
 }
 
 let observer: IntersectionObserver;
@@ -71,7 +62,7 @@ onMounted(() => {
     ([entry]) => {
       if (entry && entry.intersectionRatio >= 0.55) {
         observer.disconnect();
-        play();
+        replay();
       }
     },
     { threshold: 0.55 },
@@ -94,8 +85,7 @@ onBeforeUnmount(() => {
         v-html="diagrams[`../../../public/images/work/${name}${suffix}.svg`]"
       />
     </div>
-    <div class="controls" :class="{ ready }">
-      <slot name="controls" />
+    <div class="controls" :class="{ ready, 'replay-only': !choices }">
       <div
         v-if="choices"
         role="group"
@@ -137,7 +127,6 @@ onBeforeUnmount(() => {
     <figcaption v-if="choice?.result" aria-live="polite">
       {{ choice.result }}
     </figcaption>
-    <slot />
   </figure>
 </template>
 
@@ -165,7 +154,6 @@ button {
   align-items: center;
 }
 .controls {
-  position: relative;
   flex-wrap: wrap;
   visibility: hidden;
   justify-content: space-between;
@@ -175,6 +163,9 @@ button {
 figcaption {
   padding: 0.6rem 1.25rem 1rem;
   font-size: 1rem;
+}
+.replay-only {
+  padding-block: 0;
 }
 .ready {
   visibility: visible;
@@ -200,9 +191,6 @@ button[aria-pressed="true"] {
   min-width: 44px;
 }
 @media screen {
-  .diagram :deep([data-id="selection"] text) {
-    font-size: 16px;
-  }
   .diagram :deep(.inactive path) {
     opacity: 0.4;
   }
@@ -223,32 +211,20 @@ button[aria-pressed="true"] {
     display: block;
   }
 }
-@media (max-width: 620px) {
-  .controls:has(.filters) .replay {
-    position: absolute;
-    right: 0.6rem;
-    bottom: 0.5rem;
-  }
-  .controls:has(.search) {
-    align-items: end;
-  }
-  .controls:has(.search) .replay {
-    margin-bottom: 0.25rem;
-  }
-}
 @media (max-width: 480px) {
-  .controls {
+  .controls:not(.replay-only) {
     padding: 0.25rem;
   }
   button {
     padding: 0 0.45rem;
     font-size: 0.84rem;
   }
-  .replay span {
+  .controls:not(.replay-only) .replay span {
     display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .replay-only,
   .replay {
     display: none;
   }

@@ -22,6 +22,7 @@ const stages: Record<string, string[][]> = {
     ["options"],
     ["selection"],
     ["results"],
+    ["page"],
   ],
 };
 
@@ -76,11 +77,7 @@ export const flowChoices: Record<string, Choice[]> = {
   ],
 };
 
-export function updateChart(
-  root: HTMLElement,
-  inactive: string[],
-  labels: Record<string, string[]>,
-) {
+export function updateChart(root: HTMLElement, inactive: string[]) {
   for (const group of root.querySelectorAll<SVGGElement>("g[data-id]")) {
     const id = group.dataset.id!;
     const tokens = id.split("_");
@@ -89,28 +86,11 @@ export function updateChart(
       "inactive",
       endpoints.some((node) => inactive.includes(node)),
     );
-    const label = labels[id];
-    if (!label) continue;
-    const lines = group.querySelectorAll("tspan");
-    const targets = lines.length ? lines : group.querySelectorAll("text");
-    targets.forEach((el, i) => {
-      el.textContent = label[i] ?? "";
-    });
   }
 }
 
-export function animateFlow(
-  svg: SVGSVGElement,
-  name: string,
-  action: "full" | "reset" | "change",
-) {
-  let steps = stages[name] ?? [];
-  if (action === "reset") steps = [["results"], ...steps.slice(1)];
-  else if (
-    action === "change" &&
-    (name === "filter-architecture" || name === "data-pipeline")
-  )
-    steps = steps.slice(-2);
+export function animateFlow(svg: SVGSVGElement, name: string) {
+  const steps = stages[name] ?? [];
   const interval = 680;
   steps.forEach((nodes, index) => {
     for (const id of nodes) {

@@ -42,7 +42,7 @@ views:
 
 On a soccer page, the age and season menus only show options available for soccer. [Reset]{#filter-state-separation} clears the visitor’s choices and brings back all the soccer sessions.
 
-::schedule-diagram{name="filter-architecture" alt="The page selects soccer from all sports. A visitor picks age 8 and spring from the available options. Reset returns to the soccer list."}
+::project-diagram{name="filter-architecture" alt="The page selects soccer from all sports. A visitor picks age 8 and spring from the available options. Reset returns to the soccer list."}
 ::
 
 ## [How the widget works]{#architecture}
@@ -51,14 +51,14 @@ On a soccer page, the age and season menus only show options available for socce
 
 The widget loads listings from several LeagueApps sites at once. It removes duplicates, groups sessions by program and hides programs that have ended.
 
-::schedule-diagram{name="data-pipeline" alt="After the widget removes duplicates and groups sessions, the same list feeds the filters, search and sorting. Their combined results appear one page at a time."}
+::project-diagram{name="data-pipeline" alt="After the widget removes duplicates and groups sessions, the same list feeds the filters, search and sorting. Their combined results appear one page at a time."}
 ::
 
 ### [Inside the web component]{#component-architecture}
 
 [The same component]{#why-web-components} runs on Nuxt, WordPress and static sites. WidgetCore combines the page settings with the program data and updates the controls and listings when a visitor makes a selection.
 
-::schedule-diagram{name="component-architecture" alt="Page settings and LeagueApps programs feed WidgetCore, which coordinates search, sorting, filters and the table or card view."}
+::project-diagram{name="component-architecture" alt="Page settings and LeagueApps programs feed WidgetCore, which coordinates search, sorting, filters and the table or card view."}
 ::
 
 [Shadow DOM]{#shadow-dom-for-real-isolation} keeps [the widget’s styles]{#site-styles} separate from the rest of the site. [Multiple widgets can share a stylesheet.]{#constructable-stylesheets} [Analytics require opt-in.]{#privacy-violation}
