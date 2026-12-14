@@ -5,6 +5,7 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
+    "diagrams": "bun scripts/project-diagrams.js",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -19,9 +20,8 @@
     ]
   },
   "dependencies": {
-    "@nuxt/content": "3.8.0",
+    "@nuxt/content": "3.8.2",
     "@nuxt/eslint": "1.10.0",
-    "@nuxt/fonts": "0.12.1",
     "@tailwindcss/vite": "^4.1.17",
     "eslint": "^9.39.1",
     "nuxt": "^4.2.1",
@@ -33,6 +33,7 @@
     "@types/node": "^24.10.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.6",
+    "pele": "1.13.0",
     "prettier": "3.6.2"
   }
 }
