@@ -180,9 +180,49 @@ footer h2 {
   font-weight: 600;
   text-decoration: underline;
 }
-.project-list a:hover .project-title {
+.project-list a:is(:hover, :focus-visible) .project-title {
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes place-print {
+    from {
+      transform: translate(3%, -5%) rotate(4deg);
+    }
+    70% {
+      transform: translate(-0.5%, 0) rotate(-0.8deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .cover-art {
+    animation: place-print 520ms ease-out;
+  }
+  .signature img {
+    transition: transform 180ms ease-out;
+  }
+  .signature:is(:hover, :focus-visible) img {
+    transform: rotate(-6deg);
+  }
+  .project-list a {
+    position: relative;
+  }
+  .project-list a::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 3.5rem;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease-out;
+  }
+  .project-list a:is(:hover, :focus-visible)::before {
+    transform: scaleX(1);
+  }
 }
 .offclock {
   display: grid;

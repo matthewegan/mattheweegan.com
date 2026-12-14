@@ -16,7 +16,7 @@ useSeoMeta({
       </NuxtLink>
       <nav aria-label="Primary">
         <NuxtLink to="/work">Work</NuxtLink>
-        <NuxtLink to="/services">Approach</NuxtLink>
+        <NuxtLink to="/services">Services</NuxtLink>
         <a href="#contact">Contact</a>
       </nav>
     </header>
