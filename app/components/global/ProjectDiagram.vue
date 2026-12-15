@@ -132,7 +132,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .flow {
-  background: #e6ece6;
+  background: var(--wash);
   break-inside: avoid;
 }
 .diagram {

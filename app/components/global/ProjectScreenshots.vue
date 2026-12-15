@@ -1,20 +1,30 @@
 <script setup lang="ts">
 const props = defineProps<{
-  views: { label: string; file: string; alt: string }[];
+  views: { label: string; file: string; alt: string; detail?: boolean }[];
   mobileDefault?: string;
 }>();
 
+const mobile = computed(() =>
+  props.views.find((view) => view.label === props.mobileDefault),
+);
 const choice = ref<string>();
+const narrow = ref(false);
 const selected = computed(
   () =>
-    props.views.find((view) => view.label === choice.value) ?? props.views[0],
+    props.views.find((view) => view.label === choice.value) ??
+    (narrow.value && mobile.value ? mobile.value : props.views[0]!),
 );
 const image = computed(() => `/images/work/${selected.value.file}`);
 
 onMounted(() => {
-  if (window.matchMedia("screen and (max-width: 600px)").matches) {
-    choice.value = props.mobileDefault;
-  }
+  if (!mobile.value) return;
+  const media = window.matchMedia("screen and (max-width: 600px)");
+  const sync = () => {
+    narrow.value = media.matches;
+  };
+  sync();
+  media.addEventListener("change", sync);
+  onBeforeUnmount(() => media.removeEventListener("change", sync));
 });
 </script>
 
@@ -32,7 +42,18 @@ onMounted(() => {
       </button>
     </div>
     <a :href="image" aria-live="polite">
-      <img :src="image" :alt="selected.alt" />
+      <picture>
+        <source
+          v-if="!choice && mobile"
+          media="screen and (max-width: 600px)"
+          :srcset="`/images/work/${mobile.file}`"
+        />
+        <img
+          :src="image"
+          :alt="selected.alt"
+          :class="{ detail: selected.detail }"
+        />
+      </picture>
       <span>View full size</span>
     </a>
   </figure>
@@ -42,7 +63,7 @@ onMounted(() => {
 .views {
   display: flex;
   gap: 0.2rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.5rem;
 }
 button {
   flex: 1;
@@ -65,15 +86,27 @@ figure a {
   text-align: right;
   font-size: 0.95rem;
 }
-figure img {
+picture {
+  display: block;
+  background: var(--wash);
+  height: min(56svh, 32rem);
+  margin-bottom: 0.5rem;
+}
+picture img {
   width: 100%;
-  max-height: min(60vh, 32rem);
+  height: 100%;
   object-fit: contain;
-  margin: 0 auto 0.5rem;
+  margin: 0;
+}
+@media screen {
+  .detail {
+    object-fit: cover;
+    object-position: center 55%;
+  }
 }
 @media print {
-  figure img {
-    max-height: 14rem;
+  picture {
+    height: 14rem;
   }
   .views,
   span {

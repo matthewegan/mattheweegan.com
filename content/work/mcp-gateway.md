@@ -2,7 +2,7 @@
 title: The St. James MCP
 category: AI & data
 position: 1
-description: Staff sign in with their St. James account. Their role determines which Redshift and HubSpot tools their AI assistant can use.
+description: A staff member’s role controls which Redshift and HubSpot tools their AI assistant can use.
 ---
 
 # The St. James MCP

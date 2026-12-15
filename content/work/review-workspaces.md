@@ -2,7 +2,7 @@
 title: Review workspaces
 category: Developer tools
 position: 2
-description: Reviewers can try a pull request in a running app with its own test accounts and email inbox.
+description: Reviewers can try a pull request in a copy of the app with test accounts and an inbox.
 ---
 
 # Review workspaces

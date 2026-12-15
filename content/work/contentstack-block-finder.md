@@ -12,15 +12,16 @@ description: Finds published pages that use a Contentstack block, down to the fi
 ::project-screenshots
 ---
 views:
-  - label: Results
-    file: contentstack-block-finder/search-results.png
-    alt: A search for tab_block returns 13 entries with page titles, languages and field paths.
   - label: Overview
     file: contentstack-block-finder/schema-overview.png
     alt: The block count for each of 14 content types.
   - label: Fields
     file: contentstack-block-finder/schema-expanded.png
     alt: All 16 blocks on the Location page type with their field paths and IDs.
+  - label: Results
+    file: contentstack-block-finder/search-results.png
+    detail: true
+    alt: A search for tab_block returns 13 entries with page titles, languages and field paths.
 ---
 ::
 
