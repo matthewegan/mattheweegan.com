@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const route = useRoute();
-const { data: project } = await useAsyncData(
-  () => `project-${route.path}`,
-  () => queryCollection("content").path(`/work/${route.params.slug}`).first(),
+const { data: project, error } = await useFetch(
+  () => `/api/pages/work/${encodeURIComponent(String(route.params.slug))}`,
 );
+if (error.value) throw error.value;
 if (!project.value)
   throw createError({ statusCode: 404, statusMessage: "Project not found" });
 useSeoMeta({

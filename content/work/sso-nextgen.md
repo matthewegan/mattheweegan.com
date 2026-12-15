@@ -2,7 +2,7 @@
 title: SSO Nextgen
 category: Identity systems
 position: 3
-description: Single sign-on for The St. James apps, with email codes, account recovery and guest Wi-Fi access.
+description: Sign-in and account recovery for The St. James apps, plus guest Wi‑Fi access.
 ---
 
 # SSO Nextgen

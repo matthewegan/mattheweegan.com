@@ -12,7 +12,7 @@ useSeoMeta({
     <header class="masthead">
       <NuxtLink class="signature" to="/" aria-label="Matthew Egan, home">
         <img src="/favicon.svg" width="44" height="44" alt="" />
-        Matthew Egan
+        <span v-if="$route.path !== '/'">Matthew Egan</span>
       </NuxtLink>
       <nav aria-label="Primary">
         <NuxtLink to="/work">Work</NuxtLink>
@@ -22,12 +22,9 @@ useSeoMeta({
     </header>
     <NuxtPage />
     <footer id="contact">
-      <div>
-        <h2>Get in touch</h2>
-        <a class="email" href="mailto:matt@mattheweegan.com"
-          >matt@mattheweegan.com</a
-        >
-      </div>
+      <a class="email" href="mailto:matt@mattheweegan.com"
+        >matt@mattheweegan.com</a
+      >
       <nav aria-label="More about Matt">
         <a href="https://github.com/matthewegan">GitHub</a>
         <a href="https://linkedin.com/in/matthew-egan-2a1b369">LinkedIn</a>
