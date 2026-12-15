@@ -1,7 +1,6 @@
 <script setup lang="ts">
-const { data: resume } = await useAsyncData("resume", () =>
-  queryCollection("content").path("/resume").first(),
-);
+const { data: resume, error } = await useFetch("/api/pages/resume");
+if (error.value) throw error.value;
 if (!resume.value)
   throw createError({ statusCode: 404, statusMessage: "Résumé not found" });
 useSeoMeta({
