@@ -13,7 +13,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <main id="main-content" class="article-page">
+  <main id="main-content" class="article-page services">
     <ContentRenderer v-if="services" :value="services" class="prose" />
   </main>
 </template>

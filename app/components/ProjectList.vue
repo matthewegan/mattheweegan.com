@@ -11,7 +11,6 @@ const visible = computed(() =>
   <ul class="project-list">
     <li v-for="project in visible" :key="project.path">
       <NuxtLink :to="project.path">
-        <span class="project-kind">{{ project.category }}</span>
         <component :is="featured ? 'h3' : 'h2'" class="project-title">{{
           project.title
         }}</component>

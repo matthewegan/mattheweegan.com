@@ -31,7 +31,7 @@ useHead({
 </script>
 
 <template>
-  <main id="main-content">
+  <main id="main-content" class="home">
     <section class="cover" aria-labelledby="intro">
       <ChristmasLights />
       <div class="cover-copy">
@@ -59,12 +59,9 @@ useHead({
       </div>
       <ProjectList featured />
     </section>
-    <section class="offclock">
-      <h2>Outside work</h2>
-      <p>
-        A good weekend has some art time with my kid and a game to watch. Around
-        the house, I’m usually fixing something or tinkering with AI.
-      </p>
-    </section>
+    <p class="offclock">
+      Weekends usually involve a project around the house, a game on TV and art
+      time with my kid.
+    </p>
   </main>
 </template>
